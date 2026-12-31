@@ -1,0 +1,9 @@
+{
+  "name": "study-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A study planner built with vanilla JavaScript and Express.",
+  "type": "module",
+  "scripts": { "dev": "node --watch server.js", "start": "node server.js" },
+  "dependencies": { "better-sqlite3": "^12.4.1", "express": "^5.1.0" }
+}
