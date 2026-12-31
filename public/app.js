@@ -111,6 +111,8 @@ function render() {
   $("progress-fill").style.width = percent + "%";
   renderTasks();
   renderWeek(openTasks);
+  renderFocusTasks(openTasks);
+  renderSessionCount();
 }
 
 async function refresh() {
@@ -132,6 +134,86 @@ function openForm(task = null) {
   dialog.showModal();
   $("task-title").focus();
 }
+
+const sessionLength = 25 * 60;
+let secondsRemaining = sessionLength;
+let sessionInterval = null;
+let completedSessions = 0;
+try {
+  completedSessions = Number(localStorage.getItem("study-plan-sessions")) || 0;
+} catch {}
+
+function renderSessionCount() {
+  $("sprint-count").textContent = completedSessions;
+}
+
+function renderFocusTasks(openTasks) {
+  const select = $("focus-task");
+  if (!select) return;
+  const previous = select.value;
+  if (!openTasks.length) {
+    select.innerHTML = '<option value="">No open tasks available</option>';
+    select.disabled = true;
+    return;
+  }
+  select.disabled = false;
+  select.innerHTML = openTasks.map((task) =>
+    '<option value="' + task.id + '">' + escapeHTML(task.title) + '</option>'
+  ).join("");
+  if (openTasks.some((task) => String(task.id) === previous)) select.value = previous;
+}
+
+function renderTimer() {
+  const minutes = Math.floor(secondsRemaining / 60).toString().padStart(2, "0");
+  const seconds = (secondsRemaining % 60).toString().padStart(2, "0");
+  $("timer-time").textContent = minutes + ":" + seconds;
+  $("focus-timer").style.setProperty("--sweep", ((sessionLength - secondsRemaining) / sessionLength * 360) + "deg");
+  $("timer-state").textContent = sessionInterval ? "IN SESSION" :
+    secondsRemaining === 0 ? "SESSION COMPLETE" :
+    secondsRemaining === sessionLength ? "READY" : "PAUSED";
+  $("timer-toggle").innerHTML = sessionInterval
+    ? 'Pause session <span>Ⅱ</span>'
+    : (secondsRemaining < sessionLength && secondsRemaining > 0
+      ? 'Resume session <span>→</span>'
+      : 'Start session <span>→</span>');
+}
+
+function finishSession() {
+  clearInterval(sessionInterval);
+  sessionInterval = null;
+  secondsRemaining = 0;
+  completedSessions += 1;
+  try { localStorage.setItem("study-plan-sessions", String(completedSessions)); } catch {}
+  renderTimer();
+  renderSessionCount();
+  toast("Focus session complete. Take a short break.");
+}
+
+function startOrPauseSession() {
+  if (sessionInterval) {
+    clearInterval(sessionInterval);
+    sessionInterval = null;
+    renderTimer();
+    return;
+  }
+  if (secondsRemaining <= 0) secondsRemaining = sessionLength;
+  sessionInterval = setInterval(() => {
+    secondsRemaining -= 1;
+    if (secondsRemaining <= 0) finishSession();
+    else renderTimer();
+  }, 1000);
+  renderTimer();
+}
+
+$("timer-toggle").addEventListener("click", startOrPauseSession);
+$("timer-reset").addEventListener("click", () => {
+  clearInterval(sessionInterval);
+  sessionInterval = null;
+  secondsRemaining = sessionLength;
+  renderTimer();
+});
+renderTimer();
+renderSessionCount();
 
 $("date-label").textContent = new Date().toLocaleDateString(undefined, {
   weekday: "long", month: "long", day: "numeric"
@@ -179,7 +261,7 @@ list.addEventListener("click", async (event) => {
         body: JSON.stringify({ done: !Boolean(task.done) })
       });
       await refresh();
-      toast(task.done ? "Back on your list." : "Nice work — task complete!");
+      toast(task.done ? "Task reopened." : "Task marked complete.");
     } else if (button.dataset.action === "edit") {
       openForm(task);
     } else if (button.dataset.action === "delete") {
