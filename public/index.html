@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <title>Study Plan — Make room to learn</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Study Plan home"><span class="brand-icon">s<span>p</span></span><span>study<span class="brand-soft">plan</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-link current" href="#overview"><span class="nav-glyph">◫</span>Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-glyph">☷</span>My tasks <span class="nav-count" id="nav-count">0</span></a>
+        <a class="nav-link" href="#week"><span class="nav-glyph">▦</span>Weekly plan</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="encouragement"><div class="orbit">✳</div><b>Small steps<br>add up.</b><p>One focused session at a time.</p><div class="mini-track"><i></i></div></div>
+        <div class="profile"><span class="avatar">S</span><span><b>Student</b><small>Keep showing up</small></span><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> Overview</div><div class="top-right"><span class="today-chip"><i></i>YOUR STUDY SPACE</span><span class="bell" aria-hidden="true">♧<i></i></span></div></header>
+      <section class="welcome rise">
+        <div><p class="eyebrow" id="date-label">YOUR STUDY DASHBOARD</p><h1>A little progress<br><em>goes a long way.</em></h1><p class="welcome-copy">Make today count, at your own pace.</p></div>
+        <div class="book-art" aria-hidden="true"><div class="sun"></div><span class="plant">✳</span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><i class="book book-back"></i><i class="book book-mid"></i><i class="book book-front"></i></div>
+      </section>
+
+      <section class="stats rise delay-one" aria-label="Study summary">
+        <article class="stat stat-progress"><div class="stat-head">Tasks completed <span class="stat-symbol">✓</span></div><div class="stat-value"><strong id="done-count">0</strong><span> / <span id="total-count">0</span></span></div><div class="meter"><i id="progress-fill"></i></div><div class="stat-foot"><span id="progress-label">A fresh start</span><b id="progress-percent">0%</b></div></article>
+        <article class="stat"><div class="stat-head">Study time planned <span class="stat-symbol lilac">◷</span></div><div class="stat-value"><strong id="time-count">0</strong><span> min</span></div><div class="stat-note"><i class="purple-dot"></i>Across your open tasks</div></article>
+        <article class="stat"><div class="stat-head">Due today <span class="stat-symbol peach">◷</span></div><div class="stat-value"><strong id="due-count">0</strong><span> tasks</span></div><div class="stat-note"><i class="orange-dot"></i>Pick one to begin</div></article>
+      </section>
+
+      <section class="columns">
+        <section class="panel task-panel rise delay-two" id="tasks">
+          <div class="panel-head"><div><p class="section-label">YOUR FOCUS LIST</p><h2>Study tasks <span class="twinkle">✦</span></h2></div><button class="add-button" id="open-form"><span>＋</span>Add task</button></div>
+          <div class="toolbar"><div class="tabs" role="tablist" aria-label="Filter tasks"><button class="tab selected" data-filter="all" role="tab" aria-selected="true">All <span id="filter-all">0</span></button><button class="tab" data-filter="open" role="tab" aria-selected="false">To do</button><button class="tab" data-filter="done" role="tab" aria-selected="false">Done</button></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a task..." aria-label="Find a task"></label></div>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+          <div id="empty-state" class="empty" hidden><span>✧</span><b>Nothing on your list yet</b><p>Add a task and give your next study session a direction.</p><button class="text-button" id="empty-add">Create your first task →</button></div>
+          <p class="no-results" id="no-results" hidden>No tasks match that search.</p>
+        </section>
+        <aside class="right-column">
+          <section class="panel week-panel" id="week"><div class="panel-head"><div><p class="section-label">AHEAD OF YOU</p><h2>This week</h2></div><span class="week-tag">7 DAYS</span></div><div class="week-chart" id="week-chart" aria-label="Tasks scheduled by day"></div><div class="week-foot"><span><i></i>Tasks due</span><b id="week-total">0 planned</b></div></section>
+          <section class="note-card"><span class="quote-mark">“</span><p>Progress is built one page, one problem, one day at a time.</p><i></i><small>A NOTE FOR YOURSELF</small><span class="note-star">✦</span></section>
+        </aside>
+      </section>
+      <footer><span>Made for steady progress.</span><b>STUDY PLAN <i>✳</i></b></footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <div class="dialog-head"><div><p class="section-label">MAKE A PLAN</p><h2 id="dialog-title">Add a study task</h2></div><button type="button" class="close" id="close-form" aria-label="Close">×</button></div>
+      <label class="field-label" for="task-title">What do you need to do?</label><input class="field" id="task-title" name="title" placeholder="e.g. Review linked lists" maxlength="120" required>
+      <div class="form-grid"><div><label class="field-label" for="task-subject">Subject</label><input class="field" id="task-subject" name="subject" placeholder="e.g. Programming"></div><div><label class="field-label" for="task-date">Due date</label><input class="field" id="task-date" name="due_date" type="date" required></div></div>
+      <div class="form-grid"><div><label class="field-label" for="task-minutes">Study time (minutes)</label><input class="field" id="task-minutes" name="minutes" type="number" min="5" max="600" step="5" value="30" required></div><div><label class="field-label" for="task-priority">Priority</label><select class="field" id="task-priority" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div></div>
+      <p class="form-error" id="form-error" role="alert"></p><div class="dialog-actions"><button class="cancel-button" type="button" id="cancel-form">Cancel</button><button class="save-button" id="save-task" type="submit">Add to my plan <span>→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
