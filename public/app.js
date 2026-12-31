@@ -145,6 +145,7 @@ try {
 
 function renderSessionCount() {
   $("sprint-count").textContent = completedSessions;
+  $("sprint-count").parentElement.querySelector("small").textContent = completedSessions === 1 ? "session completed" : "sessions completed";
 }
 
 function renderFocusTasks(openTasks) {
