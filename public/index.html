@@ -48,18 +48,15 @@
         <aside class="right-column">
           <section class="panel week-panel" id="week"><div class="panel-head"><div><p class="section-label">AHEAD OF YOU</p><h2>This week</h2></div><span class="week-tag">7 DAYS</span></div><div class="week-chart" id="week-chart" aria-label="Tasks scheduled by day"></div><div class="week-foot"><span><i></i>Tasks due</span><b id="week-total">0 planned</b></div></section>
           <section class="focus-panel panel" aria-labelledby="focus-heading">
-            <div class="panel-head focus-heading"><div><p class="section-label">FOCUS SPRINT</p><h2 id="focus-heading">A little focus goes far</h2></div><span class="week-tag">25 MIN</span></div>
+            <div class="panel-head focus-heading"><div><p class="section-label">STUDY SESSION</p><h2 id="focus-heading">Focus timer</h2></div><span class="week-tag">25 MIN</span></div>
+            <p class="focus-intro">Set one task aside and give it your full attention.</p>
             <div class="timer-ring" id="focus-timer" style="--sweep: 0deg">
-              <div class="timer-face"><strong id="timer-time">25:00</strong><span id="timer-state">READY WHEN YOU ARE</span></div>
+              <div class="timer-face"><strong id="timer-time">25:00</strong><span id="timer-state">READY</span></div>
             </div>
-            <label class="focus-label" for="focus-task">Pick a task to focus on</label>
-            <select class="focus-select" id="focus-task" aria-label="Pick a task to focus on"></select>
-            <div class="timer-actions"><button class="timer-start" id="timer-toggle" type="button">Start sprint <span>→</span></button><button class="timer-reset" id="timer-reset" type="button" aria-label="Reset timer">↺</button></div>
-            <div class="momentum">
-              <div class="momentum-head"><div><p class="section-label">YOUR MOMENTUM</p><strong id="level-badge">Level 1</strong></div><span class="xp-total"><b id="xp-total">0</b> XP</span></div>
-              <p id="level-copy">100 XP to Level 2</p><div class="xp-track"><i id="level-fill"></i></div>
-              <small id="sprint-count">0 focus sprints finished</small>
-            </div>
+            <label class="focus-label" for="focus-task">Current task</label>
+            <select class="focus-select" id="focus-task" aria-label="Choose a task for this session"></select>
+            <div class="timer-actions"><button class="timer-start" id="timer-toggle" type="button">Start session <span>→</span></button><button class="timer-reset" id="timer-reset" type="button" aria-label="Reset timer">↺</button></div>
+            <div class="session-summary"><div><span id="sprint-count">0</span><small>sessions completed</small></div><div><span>25 min</span><small>per session</small></div></div>
           </section>
         </aside>
       </section>
